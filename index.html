@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>會議室分配管理系統</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>會議室分配管理系統</h1>
+            <div class="meeting-info">
+                <p><strong>日期：</strong>9/28(日)國策體內高峰會</p>
+                <p><strong>時間：</strong>下午15:30開始</p>
+                <p><strong>地點：</strong>新北市林口區C棟東一館667號2樓</p>
+            </div>
+        </header>
+
+        <div class="controls">
+            <button id="addBtn" class="btn btn-primary">新增會議室分配</button>
+            <div class="filters">
+                <label for="statusFilter">狀態篩選：</label>
+                <select id="statusFilter">
+                    <option value="all">全部</option>
+                    <option value="incomplete">未完成</option>
+                    <option value="completed">已完成</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="meetingTable">
+                <thead>
+                    <tr>
+                        <th>會議室名稱</th>
+                        <th>參與者姓名</th>
+                        <th>身分/職位</th>
+                        <th>參與時間</th>
+                        <th>對象資訊</th>
+                        <th>飲品/餐點</th>
+                        <th>狀態</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- 數據將通過 JavaScript 動態載入 -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 新增/編輯模態框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle">新增會議室分配</h2>
+            <form id="meetingForm">
+                <div class="form-group">
+                    <label for="roomName">會議室名稱：</label>
+                    <input type="text" id="roomName" name="roomName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="participantName">參與者姓名：</label>
+                    <input type="text" id="participantName" name="participantName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="position">身分/職位：</label>
+                    <input type="text" id="position" name="position" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="timeSlot">參與時間：</label>
+                    <input type="text" id="timeSlot" name="timeSlot" placeholder="例：15:30-16:30" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="participantInfo">對象資訊：</label>
+                    <textarea id="participantInfo" name="participantInfo" placeholder="性別、年齡、備註等"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="refreshments">飲品/餐點：</label>
+                    <input type="text" id="refreshments" name="refreshments" placeholder="例：Asahi SUPER DRY、咖啡、水果等">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">狀態：</label>
+                    <select id="status" name="status">
+                        <option value="incomplete">未完成</option>
+                        <option value="completed">已完成</option>
+                    </select>
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">儲存</button>
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
